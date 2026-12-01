@@ -87,3 +87,50 @@ describe("helper — label round-trip", () => {
     expect(labelToMinutes(minutesToLabel(600))).toBe(600);
   });
 });
+
+describe("Issue #2 — duration boundaries and 121-minute feedback (regression)", () => {
+  it("rejects 0 minutes (700-700) with the start/end message", () => {
+    const r = check(700, 700);
+    expect(r.available).toBe(false);
+    expect(r.reason).toBe("Start time must be earlier than end time.");
+  });
+
+  it("accepts exactly 120 minutes (700-820) with no error message", () => {
+    const r = check(700, 820);
+    expect(r.available).toBe(true);
+    expect(r.reason).toBeUndefined();
+  });
+
+  it("rejects 121 minutes (700-821) and explains the limit", () => {
+    const r = check(700, 821);
+    expect(r.available).toBe(false);
+    expect(r.reason).toBe(
+      "Booking is too long: 121 minutes requested, the maximum is 120 minutes (2 hours). Shorten it by 1 minute.",
+    );
+  });
+
+  it("uses the plural for a longer request (700-850, 150 minutes)", () => {
+    expect(check(700, 850).reason).toBe(
+      "Booking is too long: 150 minutes requested, the maximum is 120 minutes (2 hours). Shorten it by 30 minutes.",
+    );
+  });
+
+  it("still rejects a 121-minute request that also overlaps (590-711) — decision unchanged", () => {
+    expect(check(590, 711).available).toBe(false);
+  });
+
+  it("still rejects a valid slot in a blocked room (720-780)", () => {
+    expect(check(720, 780, true).available).toBe(false);
+  });
+
+  it("still allows adjacent intervals on both sides of 600-660", () => {
+    expect(check(570, 600).available).toBe(true);
+    expect(check(660, 780).available).toBe(true);
+  });
+
+  it("does not modify bookings when rejecting 121 minutes", () => {
+    const before = JSON.stringify(bookings);
+    check(700, 821);
+    expect(JSON.stringify(bookings)).toBe(before);
+  });
+});

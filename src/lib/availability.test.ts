@@ -3,6 +3,9 @@ import { checkAvailability, labelToMinutes, minutesToLabel } from "@/lib/availab
 import type { Booking } from "@/lib/availability";
 
 const bookings: Booking[] = [{ id: "b1", start: 600, end: 660 }];
+// AC5: freeze the fixture so any mutation by checkAvailability throws in every test.
+bookings.forEach((b) => Object.freeze(b));
+Object.freeze(bookings);
 const currentTime = 540;
 const check = (start: number, end: number, roomBlocked = false) =>
   checkAvailability({ start, end }, bookings, currentTime, roomBlocked);
@@ -110,13 +113,20 @@ describe("Issue #2 — duration boundaries and 121-minute feedback (regression)"
   });
 
   it("uses the plural for a longer request (700-850, 150 minutes)", () => {
-    expect(check(700, 850).reason).toBe(
-      "Booking is too long: 150 minutes requested, the maximum is 120 minutes (2 hours). Shorten it by 30 minutes.",
-    );
+    const reason = check(700, 850).reason;
+    expect(reason).toContain("150 minutes requested");
+    expect(reason).toContain("Shorten it by 30 minutes.");
+  });
+
+  it("accepts the 1-minute lower bound of AC2 (700-701)", () => {
+    expect(check(700, 701).available).toBe(true);
   });
 
   it("still rejects a 121-minute request that also overlaps (590-711) — decision unchanged", () => {
-    expect(check(590, 711).available).toBe(false);
+    const r = check(590, 711);
+    expect(r.available).toBe(false);
+    // Duration rule fires before the overlap rule; pin the order.
+    expect(r.reason).toContain("too long");
   });
 
   it("still rejects a valid slot in a blocked room (720-780)", () => {

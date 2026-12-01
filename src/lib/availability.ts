@@ -14,6 +14,11 @@ export interface AvailabilityCheck {
 
 const MINUTES_PER_DAY = 1440;
 const MAX_DURATION = 120;
+// Human-readable form of the limit, derived from MAX_DURATION (e.g. " (2 hours)").
+const maxHours = MAX_DURATION / 60;
+const MAX_DURATION_HOURS = Number.isInteger(maxHours)
+  ? ` (${maxHours} hour${maxHours === 1 ? "" : "s"})`
+  : "";
 
 export function overlaps(a: Interval, b: Interval): boolean {
   return a.start < b.end && b.start < a.end;
@@ -49,7 +54,7 @@ export function checkAvailability(
     const excess = duration - MAX_DURATION;
     return {
       available: false,
-      reason: `Booking is too long: ${duration} minutes requested, the maximum is ${MAX_DURATION} minutes (2 hours). Shorten it by ${excess} minute${excess === 1 ? "" : "s"}.`,
+      reason: `Booking is too long: ${duration} minutes requested, the maximum is ${MAX_DURATION} minutes${MAX_DURATION_HOURS}. Shorten it by ${excess} minute${excess === 1 ? "" : "s"}.`,
     };
   }
 

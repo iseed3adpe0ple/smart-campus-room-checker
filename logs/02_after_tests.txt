@@ -1,0 +1,33 @@
+
+ RUN  v2.1.9 /home/claude/bolt/project
+
+ ✓ src/lib/availability.test.ts > AC1 — interval bounds and current time > rejects start exactly at current time (540)
+ ✓ src/lib/availability.test.ts > AC1 — interval bounds and current time > rejects start before current time (480)
+ ✓ src/lib/availability.test.ts > AC1 — interval bounds and current time > rejects start equal to end (720-720)
+ ✓ src/lib/availability.test.ts > AC1 — interval bounds and current time > rejects start after end (750-720)
+ ✓ src/lib/availability.test.ts > AC1 — interval bounds and current time > rejects end beyond 1440 (end 1441)
+ ✓ src/lib/availability.test.ts > AC1 — interval bounds and current time > accepts a booking ending exactly at 1440 (1380-1440)
+ ✓ src/lib/availability.test.ts > AC2 — maximum duration > accepts exactly 120 minutes (700-820)
+ ✓ src/lib/availability.test.ts > AC2 — maximum duration > rejects 121 minutes (700-821)
+ ✓ src/lib/availability.test.ts > AC3 — blocked room > rejects a valid slot when room is blocked (720-780)
+ ✓ src/lib/availability.test.ts > AC4 — overlap with existing booking (600-660) > rejects an overlapping candidate (630-690)
+ ✓ src/lib/availability.test.ts > AC4 — overlap with existing booking (600-660) > accepts touching start endpoint (660-720)
+ ✓ src/lib/availability.test.ts > AC4 — overlap with existing booking (600-660) > accepts touching end endpoint (570-600)
+ ✓ src/lib/availability.test.ts > AC5 — stored booking data is never modified > leaves the bookings array unchanged after two checks
+ ✓ src/lib/availability.test.ts > R-03 — non-finite and non-integer inputs > rejects NaN start and end
+ ✓ src/lib/availability.test.ts > R-03 — non-finite and non-integer inputs > rejects a non-integer start (700.5-760)
+ ✓ src/lib/availability.test.ts > helper — label round-trip > labelToMinutes(minutesToLabel(600)) === 600
+ ✓ src/lib/availability.test.ts > Issue #2 — duration boundaries and 121-minute feedback (regression) > rejects 0 minutes (700-700) with the start/end message
+ ✓ src/lib/availability.test.ts > Issue #2 — duration boundaries and 121-minute feedback (regression) > accepts exactly 120 minutes (700-820) with no error message
+ ✓ src/lib/availability.test.ts > Issue #2 — duration boundaries and 121-minute feedback (regression) > rejects 121 minutes (700-821) and explains the limit
+ ✓ src/lib/availability.test.ts > Issue #2 — duration boundaries and 121-minute feedback (regression) > uses the plural for a longer request (700-850, 150 minutes)
+ ✓ src/lib/availability.test.ts > Issue #2 — duration boundaries and 121-minute feedback (regression) > still rejects a 121-minute request that also overlaps (590-711) — decision unchanged
+ ✓ src/lib/availability.test.ts > Issue #2 — duration boundaries and 121-minute feedback (regression) > still rejects a valid slot in a blocked room (720-780)
+ ✓ src/lib/availability.test.ts > Issue #2 — duration boundaries and 121-minute feedback (regression) > still allows adjacent intervals on both sides of 600-660
+ ✓ src/lib/availability.test.ts > Issue #2 — duration boundaries and 121-minute feedback (regression) > does not modify bookings when rejecting 121 minutes
+
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+   Start at  22:35:23
+   Duration  246ms (transform 32ms, setup 0ms, collect 32ms, tests 4ms, environment 0ms, prepare 85ms)
+

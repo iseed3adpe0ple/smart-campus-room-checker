@@ -1,0 +1,6 @@
+   × Issue #2 — duration boundaries and 121-minute feedback (regression) > rejects 121 minutes (700-821) and explains the limit 5ms
+   × Issue #2 — duration boundaries and 121-minute feedback (regression) > uses the plural for a longer request (700-850, 150 minutes) 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/lib/availability.test.ts > Issue #2 — duration boundaries and 121-minute feedback (regression) > rejects 121 minutes (700-821) and explains the limit
+ FAIL  src/lib/availability.test.ts > Issue #2 — duration boundaries and 121-minute feedback (regression) > uses the plural for a longer request (700-850, 150 minutes)
+      Tests  2 failed | 22 passed (24)

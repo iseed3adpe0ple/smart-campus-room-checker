@@ -44,8 +44,13 @@ export function checkAvailability(
     return { available: false, reason: `Start time must be strictly after the current time (${fmt}).` };
   }
 
-  if (end - start > MAX_DURATION) {
-    return { available: false, reason: `Booking cannot exceed ${MAX_DURATION} minutes (2 hours).` };
+  const duration = end - start;
+  if (duration > MAX_DURATION) {
+    const excess = duration - MAX_DURATION;
+    return {
+      available: false,
+      reason: `Booking is too long: ${duration} minutes requested, the maximum is ${MAX_DURATION} minutes (2 hours). Shorten it by ${excess} minute${excess === 1 ? "" : "s"}.`,
+    };
   }
 
   if (roomBlocked) {
